@@ -4,10 +4,15 @@ dotenv.config();
 
 if (!process.env.MONGO_URI) {
     throw new Error('MONGO_URI is not defined in the environment variables');
-} 
+}
+
+if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET not defined in envirment variables");
+}
 
 const config = {
-    mongoURI: process.env.MONGO_URI
+    mongoURI: process.env.MONGO_URI,
+    JWT_SECRET: process.env.JWT_SECRET
 };
 
 export default config; 
